@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T19:05:10+00:00",
+  "generated_at": "2026-12-11T19:16:54+00:00",
   "update_note": "The hunt writes this file when it finishes a step. The page re-reads it every 60 seconds, so what you see can lag by up to a minute plus however long the current step takes.",
   "current": {
     "program": "Automattic (WordPress.com)",
@@ -8,15 +8,21 @@
     "since": null
   },
   "counts": {
-    "programs_tried": 5,
+    "programs_tried": 6,
     "accounts_made": 4,
-    "checks_run": 17,
+    "checks_run": 18,
     "hypotheses": 2,
     "negatives": 11,
     "findings": 0,
     "lab_findings": 10
   },
   "events": [
+    {
+      "ts": "2026-12-11T19:12:04",
+      "kind": "page fetched",
+      "program": "vimeo",
+      "detail": "program screened: pays, own accounts only, no automated tools. Test account created and signed in (no phone step). Next: upload a private clip and test cross-account access to its endpoints"
+    },
     {
       "ts": "2026-12-11T19:04:41",
       "kind": "page fetched",
@@ -127,12 +133,6 @@
     },
     {
       "ts": "2026-12-11T17:16:08+00:00",
-      "kind": "authz check",
-      "program": "yelp",
-      "detail": "PASSIVE_FETCH"
-    },
-    {
-      "ts": "2026-12-11T17:16:02+00:00",
       "kind": "authz check",
       "program": "yelp",
       "detail": "PASSIVE_FETCH"
