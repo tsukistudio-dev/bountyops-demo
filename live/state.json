@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:45:36+00:00",
+  "generated_at": "2026-12-11T18:56:34+00:00",
   "update_note": "The hunt writes this file when it finishes a step. The page re-reads it every 60 seconds, so what you see can lag by up to a minute plus however long the current step takes.",
   "current": {
     "program": "Basecamp (37signals)",
@@ -8,15 +8,27 @@
     "since": null
   },
   "counts": {
-    "programs_tried": 4,
+    "programs_tried": 5,
     "accounts_made": 4,
-    "checks_run": 12,
+    "checks_run": 14,
     "hypotheses": 2,
-    "negatives": 7,
+    "negatives": 8,
     "findings": 0,
     "lab_findings": 10
   },
   "events": [
+    {
+      "ts": "2026-12-11T18:53:45",
+      "kind": "page fetched",
+      "program": "algolia",
+      "detail": "program screened (pays from $100, own accounts only, no automated scanning); test account created and verified; app 0WXECONZZC with sample index. Next: restricted-key index isolation test"
+    },
+    {
+      "ts": "2026-12-11T18:53:45",
+      "kind": "page fetched",
+      "program": "basecamp",
+      "detail": "account recovery: reset form reachable but its hCaptcha failed repeatedly and no reset email was sent. Identity settings not reachable from app UI. Basecamp exhausted for this pass. NEGATIVE"
+    },
     {
       "ts": "2026-12-11 18:45:36",
       "kind": "page fetched",
@@ -121,18 +133,6 @@
     },
     {
       "ts": "2026-12-11T17:12:15+00:00",
-      "kind": "authz check",
-      "program": "uber",
-      "detail": "PASSIVE_FETCH"
-    },
-    {
-      "ts": "2026-12-11T17:10:45+00:00",
-      "kind": "authz check",
-      "program": "uber",
-      "detail": "PASSIVE_FETCH"
-    },
-    {
-      "ts": "2026-12-11T17:10:45+00:00",
       "kind": "authz check",
       "program": "uber",
       "detail": "PASSIVE_FETCH"
