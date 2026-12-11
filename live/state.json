@@ -1,22 +1,40 @@
 {
-  "generated_at": "2026-12-11T18:56:34+00:00",
+  "generated_at": "2026-12-11T19:05:10+00:00",
   "update_note": "The hunt writes this file when it finishes a step. The page re-reads it every 60 seconds, so what you see can lag by up to a minute plus however long the current step takes.",
   "current": {
-    "program": "Basecamp (37signals)",
-    "handle": "basecamp",
-    "step": "account recovery + identity settings",
+    "program": "Automattic (WordPress.com)",
+    "handle": "automattic",
+    "step": "private-site boundary checks",
     "since": null
   },
   "counts": {
     "programs_tried": 5,
     "accounts_made": 4,
-    "checks_run": 14,
+    "checks_run": 17,
     "hypotheses": 2,
-    "negatives": 8,
+    "negatives": 11,
     "findings": 0,
     "lab_findings": 10
   },
   "events": [
+    {
+      "ts": "2026-12-11T19:04:41",
+      "kind": "page fetched",
+      "program": "automattic",
+      "detail": "unauthenticated request returns {error: unauthorized, message: User cannot access this private blog, reason: unauthenticated}. NEGATIVE"
+    },
+    {
+      "ts": "2026-12-11T19:04:41",
+      "kind": "page fetched",
+      "program": "automattic",
+      "detail": "site set to Private in wp-admin; from account B's session the front page returns 'Private Site ... request access'. NEGATIVE"
+    },
+    {
+      "ts": "2026-12-11T19:01:52",
+      "kind": "page fetched",
+      "program": "algolia",
+      "detail": "hypothesis: key restricted to one index can read another. Created index iso-secret with marker record and a key with acl=search, indexes=[algolia_movie_sample_dataset]. Cross-index query returned 403 'Index not allowed with this API key'; a"
+    },
     {
       "ts": "2026-12-11T18:53:45",
       "kind": "page fetched",
@@ -117,24 +135,6 @@
       "ts": "2026-12-11T17:16:02+00:00",
       "kind": "authz check",
       "program": "yelp",
-      "detail": "PASSIVE_FETCH"
-    },
-    {
-      "ts": "2026-12-11T17:12:39+00:00",
-      "kind": "program verified",
-      "program": "yelp",
-      "detail": "policy verified: manual testing only, *.yelp.com wildcard in scope, engineeringblog.yelp.com excluded"
-    },
-    {
-      "ts": "2026-12-11T17:12:15+00:00",
-      "kind": "authz check",
-      "program": "uber",
-      "detail": "PASSIVE_FETCH"
-    },
-    {
-      "ts": "2026-12-11T17:12:15+00:00",
-      "kind": "authz check",
-      "program": "uber",
       "detail": "PASSIVE_FETCH"
     }
   ],
