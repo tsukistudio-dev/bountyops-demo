@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:34:51+00:00",
+  "generated_at": "2026-12-11T18:45:36+00:00",
   "update_note": "The hunt writes this file when it finishes a step. The page re-reads it every 60 seconds, so what you see can lag by up to a minute plus however long the current step takes.",
   "current": {
     "program": "Basecamp (37signals)",
@@ -10,13 +10,19 @@
   "counts": {
     "programs_tried": 4,
     "accounts_made": 4,
-    "checks_run": 11,
+    "checks_run": 12,
     "hypotheses": 2,
-    "negatives": 6,
+    "negatives": 7,
     "findings": 0,
     "lab_findings": 10
   },
   "events": [
+    {
+      "ts": "2026-12-11 18:45:36",
+      "kind": "page fetched",
+      "program": "basecamp",
+      "detail": "signed in as A again to look for identity settings; app has no profile or identity route reachable from the home page, Adminland or the people page. Account recovery is the remaining surface. NEGATIVE"
+    },
     {
       "ts": "2026-12-11T18:21:23+00:00",
       "kind": "page fetched",
@@ -127,12 +133,6 @@
     },
     {
       "ts": "2026-12-11T17:10:45+00:00",
-      "kind": "authz check",
-      "program": "uber",
-      "detail": "PASSIVE_FETCH"
-    },
-    {
-      "ts": "2026-12-11T17:10:41+00:00",
       "kind": "authz check",
       "program": "uber",
       "detail": "PASSIVE_FETCH"
