@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-11T18:28:17+00:00",
+  "update_note": "The hunt writes this file when it finishes a step. The page re-reads it every 60 seconds, so what you see can lag by up to a minute plus however long the current step takes.",
+  "current": {
+    "program": "Basecamp (37signals)",
+    "handle": "basecamp",
+    "step": "account recovery + identity settings",
+    "since": null
+  },
+  "counts": {
+    "programs_tried": 11,
+    "accounts_made": 4,
+    "hypotheses": 2,
+    "negatives": 1,
+    "findings": 0,
+    "lab_findings": 10
+  },
+  "events": [
+    {
+      "ts": "2026-12-11T18:21:23+00:00",
+      "kind": "page fetched",
+      "program": "basecamp",
+      "detail": "two accounts (6334510, 6334513). Cross-account project/bucket/account requests from B redirect to launchpad signin: denied. Email enumeration found but out of scope per policy, not reported"
+    },
+    {
+      "ts": "2026-12-11T17:42:00+00:00",
+      "kind": "page fetched",
+      "program": "automattic",
+      "detail": "hypothesis: cross-tenant admin/content access. B -> A wp-admin: denied with 'Cannot Access the Dashboard'. B -> A wp-json and front page: coming-soon placeholder only. negatives"
+    },
+    {
+      "ts": "2026-12-11T17:29:26+00:00",
+      "kind": "blocked",
+      "program": "gitlab",
+      "detail": "email verification blocked: @wearehackerone.com alias delivers no mail (zero messages ever addressed to it); awaiting main's decision on test-account address"
+    },
+    {
+      "ts": "2026-12-11T17:23:43+00:00",
+      "kind": "blocked",
+      "program": "mavenlink",
+      "detail": "no account path inside listed scope: app login page has no signup, trial funnel redirects to kantata.com which the program does not list"
+    },
+    {
+      "ts": "2026-12-11T17:19:29+00:00",
+      "kind": "blocked",
+      "program": "yelp",
+      "detail": "DataDome image-puzzle wall after six page reads; testing stopped, no further requests sent"
+    },
+    {
+      "ts": "2026-12-11T17:18:10+00:00",
+      "kind": "manual_test stopped",
+      "program": "yelp",
+      "detail": "business onboarding requires claiming or creating a business listing, a state change and an ownership claim; not performed"
+    },
+    {
+      "ts": "2026-12-11T17:18:10+00:00",
+      "kind": "manual_test read",
+      "program": "yelp",
+      "detail": "404 page"
+    },
+    {
+      "ts": "2026-12-11T17:18:10+00:00",
+      "kind": "manual_test read",
+      "program": "yelp",
+      "detail": "no business dashboard for this account; no listing attached"
+    },
+    {
+      "ts": "2026-12-11T17:18:10+00:00",
+      "kind": "manual_test read",
+      "program": "yelp",
+      "detail": "redirects to wp-login.php (WordPress CMS), not a business dashboard"
+    },
+    {
+      "ts": "2026-12-11T17:18:10+00:00",
+      "kind": "manual_test read",
+      "program": "yelp",
+      "detail": "redirects to business.yelp.com marketing site"
+    },
+    {
+      "ts": "2026-12-11T17:16:24+00:00",
+      "kind": "manual_test read",
+      "program": "yelp",
+      "detail": "anonymous GET returns shell + login modal, no profile payload; hypothesis disproved"
+    },
+    {
+      "ts": "2026-12-11T17:16:24+00:00",
+      "kind": "manual_test session",
+      "program": "yelp",
+      "detail": "test account created per program rules (name 'Tsuki Test', @wearehackerone.com alias, no phone supplied)"
+    },
+    {
+      "ts": "2026-12-11T17:16:08+00:00",
+      "kind": "authz check",
+      "program": "yelp",
+      "detail": "PASSIVE_FETCH"
+    },
+    {
+      "ts": "2026-12-11T17:16:02+00:00",
+      "kind": "authz check",
+      "program": "yelp",
+      "detail": "PASSIVE_FETCH"
+    },
+    {
+      "ts": "2026-12-11T17:12:39+00:00",
+      "kind": "program verified",
+      "program": "yelp",
+      "detail": "policy verified: manual testing only, *.yelp.com wildcard in scope, engineeringblog.yelp.com excluded"
+    },
+    {
+      "ts": "2026-12-11T17:12:15+00:00",
+      "kind": "authz check",
+      "program": "uber",
+      "detail": "PASSIVE_FETCH"
+    },
+    {
+      "ts": "2026-12-11T17:12:15+00:00",
+      "kind": "authz check",
+      "program": "uber",
+      "detail": "PASSIVE_FETCH"
+    },
+    {
+      "ts": "2026-12-11T17:10:45+00:00",
+      "kind": "authz check",
+      "program": "uber",
+      "detail": "PASSIVE_FETCH"
+    },
+    {
+      "ts": "2026-12-11T17:10:45+00:00",
+      "kind": "authz check",
+      "program": "uber",
+      "detail": "PASSIVE_FETCH"
+    },
+    {
+      "ts": "2026-12-11T17:10:41+00:00",
+      "kind": "authz check",
+      "program": "uber",
+      "detail": "PASSIVE_FETCH"
+    }
+  ],
+  "findings": []
+}
