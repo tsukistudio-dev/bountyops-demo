@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:28:17+00:00",
+  "generated_at": "2026-12-11T18:34:51+00:00",
   "update_note": "The hunt writes this file when it finishes a step. The page re-reads it every 60 seconds, so what you see can lag by up to a minute plus however long the current step takes.",
   "current": {
     "program": "Basecamp (37signals)",
@@ -8,10 +8,11 @@
     "since": null
   },
   "counts": {
-    "programs_tried": 11,
+    "programs_tried": 4,
     "accounts_made": 4,
+    "checks_run": 11,
     "hypotheses": 2,
-    "negatives": 1,
+    "negatives": 6,
     "findings": 0,
     "lab_findings": 10
   },
