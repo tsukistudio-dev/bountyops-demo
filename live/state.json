@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T03:01:48+00:00",
+  "generated_at": "2026-12-12T03:18:48+00:00",
   "update_note": "",
   "current": {
     "program": "Automattic (WordPress.com)",
@@ -9,14 +9,56 @@
   },
   "counts": {
     "programs_tried": 17,
-    "accounts_made": 4,
-    "checks_run": 61,
+    "accounts_made": 6,
+    "checks_run": 68,
     "hypotheses": 2,
-    "negatives": 33,
+    "negatives": 35,
     "findings": 0,
     "lab_findings": 10
   },
   "events": [
+    {
+      "ts": "2026-12-12T03:18:21",
+      "kind": "manual_test status",
+      "program": "",
+      "detail": "state written to notes/state-2026-12-12.md; Corporate Tools exhausted with empty accounts; no company record created"
+    },
+    {
+      "ts": "2026-12-12T03:17:19",
+      "kind": "manual_test exposure",
+      "program": "",
+      "detail": "no secrets in public JS; no .git/.env/maps; onlineaccount.net CT sweep clean; 18 hosts 403/timeout"
+    },
+    {
+      "ts": "2026-12-12T03:14:36",
+      "kind": "manual_test surface",
+      "program": "",
+      "detail": "enumerated 32 client endpoints via XHR hook across 9 portal routes; all query-param cross-tenant attempts ignored, session-scoped"
+    },
+    {
+      "ts": "2026-12-12T03:13:03",
+      "kind": "manual_test forced-browsing",
+      "program": "",
+      "detail": "admin namespace: /api/v3/admin/v1_lockdown 403 not authorized, /api/v3/admin/accounts 403, financial report paths 404"
+    },
+    {
+      "ts": "2026-12-12T03:13:03",
+      "kind": "manual_test mass-assignment",
+      "program": "",
+      "detail": "PATCH /api/v3/client/person/<id>: account_id/owner_id/type/is_admin/roles ignored; control (last_name) persisted - valid negative"
+    },
+    {
+      "ts": "2026-12-12T03:10:19",
+      "kind": "manual_test signup",
+      "program": "",
+      "detail": "email+password signup with no phone, blocked at submit by challenge.spotify.com reCAPTCHA"
+    },
+    {
+      "ts": "2026-12-12T03:05:33",
+      "kind": "manual_test signup",
+      "program": "",
+      "detail": "signup form clean but policy requires @wearehackerone.com alias which delivers no mail - blocked"
+    },
     {
       "ts": "2026-12-12T03:00:14",
       "kind": "manual_test signup",
@@ -94,48 +136,6 @@
       "kind": "manual_test identity",
       "program": "vimeo",
       "detail": "identity B created: vimeo user 266856320 via Google SSO (mostafa.aminm234@gmail.com), config-c; distinct from A 266845169"
-    },
-    {
-      "ts": "2026-12-12T02:04:39",
-      "kind": "manual_test read",
-      "program": "vimeo",
-      "detail": "inventory of the web app's real API built from the page's own resource timings: /api/v3/me, /me/subscription_plans, /users/<id>/videos, /videos/<id>, /channels/<id>/videos. Auth is a bearer JWT in page JS; cookies alone are 401; claims are "
-    },
-    {
-      "ts": "2026-12-12T02:02:06",
-      "kind": "manual_test read",
-      "program": "basecamp",
-      "detail": "per-endpoint authz matrix with A's OAuth token against B's object ids: own project 200 (control), B's project 404, B's message 404, B's card 404, B's bucket people 404. One control path (message_boards) 404s for A's own bucket too, so that "
-    },
-    {
-      "ts": "2026-12-12T01:55:36",
-      "kind": "manual_test read",
-      "program": "priceline",
-      "detail": "four-check pass on the smaller in-scope hosts (weatherstatus, cruises, getaroom, flyiin, airportrentalcars): JS bundles clean, no secrets; the one apparent hit, cruises.priceline.com/backup.zip returning 200, is a 212-byte Imperva challenge"
-    },
-    {
-      "ts": "2026-12-12T01:55:36",
-      "kind": "manual_test read",
-      "program": "mavenlink",
-      "detail": "four-check pass: login page's three JS bundles fetched in full (3.5 MB incl. internationalization bundle) - no API keys, cloud keys, JWTs, private keys, internal hostnames, no source maps. Exposed-file probes on www/app/api/m: 404 or SPA ca"
-    },
-    {
-      "ts": "2026-12-11T20:48:12",
-      "kind": "blocked",
-      "program": "cloudflare",
-      "detail": "DROPPED per direction. HackerOne's docs: the alias must be claimed under Settings, Email and Password, and claiming requires completed identity verification, which unlocks only after a first accepted report. Also the alias only forwards mai"
-    },
-    {
-      "ts": "2026-12-11T20:43:54",
-      "kind": "blocked",
-      "program": "cloudflare",
-      "detail": "policy requires test accounts to be created with an @wearehackerone.com address ('Accounts should be created with a @wearehackerone.com email address'), and that alias has never delivered a single message to this mailbox, so a Cloudflare ac"
-    },
-    {
-      "ts": "2026-12-11T20:33:18",
-      "kind": "manual_test read",
-      "program": "basecamp",
-      "detail": "second identity signed in (B account 6334513, projects 49881320 and 49881322, login needed an emailed 6-character code). A's token against B's project id inside A's own account path returns 404 Not Found; A's own project 49881288 returns 20"
     }
   ],
   "findings": []
