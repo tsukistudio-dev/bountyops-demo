@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T02:45:28+00:00",
+  "generated_at": "2026-12-12T03:01:48+00:00",
   "update_note": "",
   "current": {
     "program": "Automattic (WordPress.com)",
@@ -10,13 +10,61 @@
   "counts": {
     "programs_tried": 17,
     "accounts_made": 4,
-    "checks_run": 53,
+    "checks_run": 61,
     "hypotheses": 2,
-    "negatives": 31,
+    "negatives": 33,
     "findings": 0,
     "lab_findings": 10
   },
   "events": [
+    {
+      "ts": "2026-12-12T03:00:14",
+      "kind": "manual_test signup",
+      "program": "",
+      "detail": "email+code accepted, then hard phone-verification wall; stopped per standing rule"
+    },
+    {
+      "ts": "2026-12-12T02:57:16",
+      "kind": "manual_test subdomain-takeover",
+      "program": "",
+      "detail": "CT 792 names, 74 CNAMEs, 72 dangling to AWS ELB (deleted LBs) - dangling but not claimable, no takeover"
+    },
+    {
+      "ts": "2026-12-12T02:55:49",
+      "kind": "manual_test idor",
+      "program": "",
+      "detail": "B vs A ids: account 404, company 404, person 404, documents 404, order_items empty, services null; website record is platform's own config"
+    },
+    {
+      "ts": "2026-12-12T02:55:49",
+      "kind": "manual_test accounts",
+      "program": "",
+      "detail": "A created (b74dfe03) and B created (e4488565) on client portal, policy naming used"
+    },
+    {
+      "ts": "2026-12-12T02:50:46",
+      "kind": "manual_test scope",
+      "program": "",
+      "detail": "shortlisted: 09/2026 program, policy explicitly requires cross-tenant testing with two owned accounts"
+    },
+    {
+      "ts": "2026-12-12T02:50:45",
+      "kind": "manual_test scope",
+      "program": "",
+      "detail": "shortlisted: 12/2026 program, 3 test accounts allowed, wildcards corporatetools/epik/onlineaccount"
+    },
+    {
+      "ts": "2026-12-12T02:50:38",
+      "kind": "manual_test scope",
+      "program": "vimeo",
+      "detail": "shortlisted for two-account authz: policy explicitly requires cross-tenant testing with two owned accounts"
+    },
+    {
+      "ts": "2026-12-12T02:48:58",
+      "kind": "manual_test authz",
+      "program": "basecamp",
+      "detail": "A token vs B account refused on 2 paths; own people 200 (control); own bucket todolists 404 (void control); mass assignment untestable - no CORS on API"
+    },
     {
       "ts": "2026-12-12T02:45:25",
       "kind": "manual_test idor",
@@ -88,54 +136,6 @@
       "kind": "manual_test read",
       "program": "basecamp",
       "detail": "second identity signed in (B account 6334513, projects 49881320 and 49881322, login needed an emailed 6-character code). A's token against B's project id inside A's own account path returns 404 Not Found; A's own project 49881288 returns 20"
-    },
-    {
-      "ts": "2026-12-11T20:28:03",
-      "kind": "manual_test read",
-      "program": "basecamp",
-      "detail": "OAuth harness built: registered app 34234 on account A's launchpad, authorised it, exchanged the code in-browser for a token, and used the API's access_token query parameter so CORS never applies. A's token against B's account 6334513 is re"
-    },
-    {
-      "ts": "2026-12-11T20:21:50",
-      "kind": "manual_test read",
-      "program": "digitallz",
-      "detail": "the program's scope page publishes no in-scope hosts for this account (empty scope view), so there is no target to test. Dropped"
-    },
-    {
-      "ts": "2026-12-11T20:21:45",
-      "kind": "manual_test read",
-      "program": "greenhouse",
-      "detail": "real SaaS (app.greenhouse.io, boards, api) but the policy says they do not provide test accounts and company signup is sales-led, so no email-only path to an account. Dropped"
-    },
-    {
-      "ts": "2026-12-11T20:21:45",
-      "kind": "manual_test read",
-      "program": "glasswire",
-      "detail": "in-scope host is www.glasswire.com only, a marketing site with no accounts or app behind it. Nothing to test with two identities. Dropped"
-    },
-    {
-      "ts": "2026-12-11T20:21:39",
-      "kind": "blocked",
-      "program": "formassembly",
-      "detail": "real app assets exist (app.formassembly.com, *.tfaforms.com) but the program is a vulnerability disclosure policy with no bounties, so it cannot pay. Dropped"
-    },
-    {
-      "ts": "2026-12-11T20:21:39",
-      "kind": "blocked",
-      "program": "scopely",
-      "detail": "in-scope hosts are game wildcards (*.withbuddies.com, *.scopely.io, *.scopely.com, air.com) plus internal Atlassian and Okta hosts. The games are mobile-app accounts with no web signup, and the internal hosts are staff systems. No two-accou"
-    },
-    {
-      "ts": "2026-12-11T20:21:39",
-      "kind": "blocked",
-      "program": "informatica",
-      "detail": "in-scope assets are *.informaticacloud.com and *.informatica.com, so there is a real cloud app, but the 30-day trial form requires a phone number along with work email, job title, organisation, city and postal code. Stopped at the phone fie"
-    },
-    {
-      "ts": "2026-12-11T20:17:03",
-      "kind": "blocked",
-      "program": "coinmate",
-      "detail": "email signup and email verification completed with a test account, then activation demands a mobile phone and two identity cards (KYC). Stopped at the phone step per the standing rule. No testing performed on this program; bounty average is"
     }
   ],
   "findings": []
