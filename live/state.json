@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T02:16:46+00:00",
-  "update_note": "The hunt writes this file when it finishes a step. The page re-reads it every 60 seconds, so what you see can lag by up to a minute plus however long the current step takes.",
+  "generated_at": "2026-12-12T02:45:28+00:00",
+  "update_note": "",
   "current": {
     "program": "Automattic (WordPress.com)",
     "handle": "automattic",
@@ -10,13 +10,25 @@
   "counts": {
     "programs_tried": 17,
     "accounts_made": 4,
-    "checks_run": 51,
+    "checks_run": 53,
     "hypotheses": 2,
-    "negatives": 29,
+    "negatives": 31,
     "findings": 0,
     "lab_findings": 10
   },
   "events": [
+    {
+      "ts": "2026-12-12T02:45:25",
+      "kind": "manual_test idor",
+      "program": "vimeo",
+      "detail": "B page-level GET of A private video -> 404 page, no metadata leak"
+    },
+    {
+      "ts": "2026-12-12T02:45:25",
+      "kind": "manual_test jwt",
+      "program": "vimeo",
+      "detail": "B token: user_id tamper -> 401, alg=none -> 401; child endpoints of A private video all 404"
+    },
     {
       "ts": "2026-12-12T02:16:31",
       "kind": "manual_test mass-assignment",
@@ -124,138 +136,6 @@
       "kind": "blocked",
       "program": "coinmate",
       "detail": "email signup and email verification completed with a test account, then activation demands a mobile phone and two identity cards (KYC). Stopped at the phone step per the standing rule. No testing performed on this program; bounty average is"
-    },
-    {
-      "ts": "2026-12-11T20:11:21",
-      "kind": "manual_test read",
-      "program": "vimeo",
-      "detail": "subdomain takeover: passive CT enumeration of the only wildcards Vimeo allows for takeover, *.magisto.com and *.vhx.tv (vimeo.com subdomains like billing and help are explicitly excluded as third-party hosted). 51 names resolved. Claimable-"
-    },
-    {
-      "ts": "2026-12-11T20:11:21",
-      "kind": "manual_test read",
-      "program": "gitlab",
-      "detail": "subdomain takeover class: DROPPED by policy, not by failure. GitLab's exclusions list marks *.gitlab-private.org and *.runway.gitlab.net ineligible for takeover reports and excludes dangling DNS on gitlabsandbox.net. Every wildcard GitLab l"
-    },
-    {
-      "ts": "2026-12-12T01:55:36",
-      "kind": "manual_test read",
-      "program": "priceline",
-      "detail": "four-check pass on smaller in-scope hosts (weatherstatus, cruises, getaroom, flyiin, airportrentalcars): JS clean; the one apparent hit, cruises.priceline.com/backup.zip returning 200, is a 212-byte Imperva challenge page. weatherstatus.priceline.com CNAMEs to www.weatherbill.com which does not serve HTTPS, but weatherbill.com is registered to 2028 and transfer-locked, so not claimable and no takeover. NEGATIVE"
-    },
-    {
-      "ts": "2026-12-12T01:55:36",
-      "kind": "manual_test read",
-      "program": "mavenlink",
-      "detail": "four-check pass: login page three JS bundles fetched in full (3.5 MB) with no keys, JWTs, private keys, internal hosts or source maps; exposed-file probes 404 or Netlify catch-all; DNS points at a live Netlify site and mavenlink.com, nothing dangling. No accounts possible (signup moved off-scope). NEGATIVE"
-    },
-    {
-      "ts": "2026-12-11T20:48:12",
-      "kind": "blocked",
-      "program": "cloudflare",
-      "detail": "DROPPED. HackerOne only grants identity verification after a first accepted report, and the @wearehackerone.com alias can only be claimed after verification, so Cloudflare is locked behind a door that opens from the inside. The alias also only forwards mail from addresses not tied to the account, so a self-test from his own Gmail proves nothing"
-    },
-    {
-      "ts": "2026-12-11T20:43:54",
-      "kind": "blocked",
-      "program": "cloudflare",
-      "detail": "policy requires test accounts on an @wearehackerone.com address, and that alias has never delivered a single message to this mailbox, so a Cloudflare account cannot be created and verified the way the policy asks. Pays $183 low to $5,056 critical and allows testing on your own account: the one worth fixing the alias for"
-    },
-    {
-      "ts": "2026-12-11T20:33:18",
-      "kind": "manual_test read",
-      "program": "basecamp",
-      "detail": "second identity signed in (B account 6334513, projects 49881320 and 49881322). A's token against B's project id inside A's own account path returns 404; A's own project returns 200. API-level tenant isolation holds. NEGATIVE"
-    },
-    {
-      "ts": "2026-12-11T20:28:03",
-      "kind": "manual_test read",
-      "program": "basecamp",
-      "detail": "OAuth harness built: registered app 34234 on account A's launchpad, authorised it, exchanged the code in-browser for a token, and used the API's access_token query parameter so CORS never applies. A's token against B's account 6334513 is refused: 'OAuth token is valid, but is not authorized to access this account'. Correct isolation. NEGATIVE (harness reusable for the remaining API checks)"
-    },
-    {
-      "ts": "2026-12-11T20:21:50",
-      "kind": "manual_test read",
-      "program": "digitallz",
-      "detail": "scope page publishes no in-scope hosts for this account, so there is no target. Dropped"
-    },
-    {
-      "ts": "2026-12-11T20:21:45",
-      "kind": "manual_test read",
-      "program": "greenhouse",
-      "detail": "real SaaS (app.greenhouse.io, boards, api) but no test accounts are provided and company signup is sales-led. Dropped"
-    },
-    {
-      "ts": "2026-12-11T20:21:45",
-      "kind": "manual_test read",
-      "program": "glasswire",
-      "detail": "in-scope host is www.glasswire.com only, a marketing site with no accounts. Dropped"
-    },
-    {
-      "ts": "2026-12-11T20:21:38",
-      "kind": "blocked",
-      "program": "formassembly",
-      "detail": "real app assets (app.formassembly.com, *.tfaforms.com) but the program is a VDP with no bounties. Dropped"
-    },
-    {
-      "ts": "2026-12-11T20:21:38",
-      "kind": "blocked",
-      "program": "scopely",
-      "detail": "scope is game wildcards (*.withbuddies.com, *.scopely.io, *.scopely.com, air.com) plus internal Atlassian and Okta hosts. Games are app-store accounts with no web signup. Dropped"
-    },
-    {
-      "ts": "2026-12-11T20:21:38",
-      "kind": "blocked",
-      "program": "informatica",
-      "detail": "real cloud app behind *.informaticacloud.com, but the 30-day trial form requires a phone number with work email, job title, organisation, city and postal code. Stopped at the phone field; the number is authorised for GitLab only"
-    },
-    {
-      "ts": "2026-12-11T20:17:03",
-      "kind": "blocked",
-      "program": "coinmate",
-      "detail": "email signup and verification completed, then activation demands a mobile phone and two identity cards (KYC). Stopped at the phone step. No testing performed"
-    },
-    {
-      "ts": "2026-12-11T20:17:03",
-      "kind": "blocked",
-      "program": "coinmate",
-      "detail": "email signup and email verification completed with a test account, then activation demands a mobile phone and two identity cards (KYC). Stopped at the phone step per the standing rule. No testing performed; its bounty average is also only $67"
-    },
-    {
-      "ts": "2026-12-11T20:11:21",
-      "kind": "manual_test read",
-      "program": "vimeo",
-      "detail": "subdomain takeover: passive CT enumeration of the only wildcards Vimeo allows for takeover, *.magisto.com and *.vhx.tv (vimeo.com subdomains like billing and help are excluded as third-party hosted). 51 names resolved. Claimable-service CNAMEs checked: ecdn.vhx.tv to vhx.github.io (live GitHub Pages), support.vhx.tv to helpscoutdocs (live), status.vhx.tv to statuspage (live), help.magisto.com to zendesk (live). Nine magisto names NXDOMAIN. No dangling record. NEGATIVE"
-    },
-    {
-      "ts": "2026-12-11T20:11:21",
-      "kind": "manual_test read",
-      "program": "gitlab",
-      "detail": "subdomain takeover class DROPPED by policy: GitLab marks *.gitlab-private.org and *.runway.gitlab.net ineligible for takeover reports and excludes dangling DNS on gitlabsandbox.net, so no wildcard is in bounds. No enumeration performed"
-    },
-    {
-      "ts": "2026-12-11T20:07:04",
-      "kind": "manual_test read",
-      "program": "irccloud",
-      "detail": "bug-class sweep across reachable programs (coinmate.io, irccloud.com, greenhouse.io, scopely.com, kantata.com): homepage plus login/signup/help pages and their JS bundles searched for API keys, cloud keys, private keys, bearer tokens and internal hostnames - zero hits on every site. Login endpoints ignore redirect params. No exposed .git/config, .env or backups. NEGATIVE (class exhausted for these hosts)"
-    },
-    {
-      "ts": "2026-12-11T20:07:00",
-      "kind": "manual_test read",
-      "program": "basecamp",
-      "detail": "no secrets in homepage JS on basecamp.com or 37signals.com; launchpad signin ignores redirect_to; no exposed .git/config or .env; 3.basecampapi.com sends no CORS headers. NEGATIVE"
-    },
-    {
-      "ts": "2026-12-11T20:07:00",
-      "kind": "manual_test read",
-      "program": "vimeo",
-      "detail": "CORS: api.vimeo.com reflects any Origin verbatim with Allow-Credentials true. Not exploitable as found: the API refuses cookie authentication (live session cookie sent cross-origin still 401 'the app didn't receive the user's credentials'), so there is no session to steal. NEGATIVE (documented near-miss)"
-    },
-    {
-      "ts": "2026-12-11T20:07:00",
-      "kind": "manual_test read",
-      "program": "gitlab",
-      "detail": "gitlab.com API sends ACAO * without credentials; open redirect on sign_in ignored; /.git/config and /-/debug redirect to sign-in; GraphQL introspection open but that is GitLab's documented setting. NEGATIVE"
     }
   ],
   "findings": []
